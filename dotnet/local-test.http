@@ -1,0 +1,43 @@
+### Stage 2: RAG with Azure AI Agent
+POST http://localhost:7071/api/stage2
+Content-Type: application/json
+
+{
+  "question": "What is the current weather?",
+  "username": "test_user",
+  "team": "test_user@utopia.com",
+  "call_index": 1
+}
+
+### Stage 3: Predictive Model Inference
+POST http://localhost:7071/api/stage3
+Content-Type: application/json
+
+{
+  "input": "Bursting with excitement to board the spaceship to Azure Utopia, Niskanen, Mr. Juha is a 39-year-old male third-class Apprentice Merchant who paid a fare of 7.925, loves Traveling, favors Pink, and travels alone with 0 siblings/spouse and 0 parents/children.",
+  "username": "luna_pilot",
+  "team": "team@example.com",
+  "call_index": 4
+}
+
+### Stage 4: Analyze Image
+POST http://localhost:7071/api/stage4
+Content-Type: application/json
+
+{
+  "image_url": "https://azureutopiacontent.blob.core.windows.net/assets/test-2.png",
+  "username": "luna_pilot",
+  "team": "team@example.com",
+  "call_index": 4
+}
+
+### Stage 5: Conversational Agent with Assistant
+POST http://localhost:7071/api/stage5
+Content-Type: application/json
+
+{
+  "query": "What is the average heart rate for passenger 1018?",
+  "username": "luna_pilot",
+  "team": "team@example.com",
+  "call_index": 4
+}

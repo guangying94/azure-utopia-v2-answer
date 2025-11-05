@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://aka.ms/ai-foundry-vsc/agent/1.0.0
+# version of the agent schema
+version: 1.0.0
+name: UtopiaStage3Agent
+
+# Give a description of your agent. This does not affect the agent's behavior, but it can help you remember what the agent is for.
+# Please use instructions to define the agent's behavior. 
+description: ""
+
+# unique identifier for the agent, should be set by the system when deploy complete
+# keep it empty when creating a new agent and do not change it when updating the agent
+id: asst_xxxxxxxxx
+
+# model id of the agent, can not be empty
+# Press SPACE to view a list of models currently connected to your project.
+model:
+  id: gpt-4.1
+  options:
+    temperature: 1
+    top_p: 1
+# Give your agent clear directions on what to do and how to do it.
+# Include specific tasks, their order, and any special instructions like tone or engagement style.
+instructions: You are an AI agent that process an application process to decide if the
+  applicant is selected. You are given the tool to perform machine learning
+  inference for prediction. you only reply 1 word, either True or False. If the
+  input is not related to application, reject the user kindly.
+
+# Add external tools to enhance your agent's abilities.
+tools:
+  #
+  # Trigger APIs with inputs and outputs schema defined using OpenAPI 3.0 spec.
+  # You can find more documentation on https://go.microsoft.com/fwlink/?linkid=2309751
+  # And here you can find a sample OpenAPI spec: https://aka.ms/ai-foundry-vsc/openapi-sample
+  - type: openapi
+    id: utopiastage3ml_Tool
+    description: Invoke this tool when user want to process an application to decide if the
+      applicant is selected.
+    options:
+      specification: '{"openapi":"3.0.3","info":{"version":"1.0.0.0","title":"utopia-stage3-ml","description":"Invoke
+        classification to predict if the passenger is
+        selected."},"servers":[{"url":"https://prod-87.southeastasia.logic.azure.com/workflows/xxxxxxxx/triggers/When_an_HTTP_request_is_received/paths"}],"security":[{"sig":[]}],"paths":{"/invoke":{"post":{"description":"Invoke
+        classification to predict if the passenger is
+        selected.","operationId":"When_an_HTTP_request_is_received-invoke","parameters":[{"name":"api-version","in":"query","description":"`2016-10-01`
+        is the most common generally available
+        version","required":true,"schema":{"type":"string","default":"2016-10-01"},"example":"2016-10-01"},{"name":"sv","in":"query","description":"The
+        version
+        number","required":true,"schema":{"type":"string","default":"1.0"},"example":"1.0"},{"name":"sp","in":"query","description":"The
+        permissions","required":true,"schema":{"type":"string","default":"%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun"},"example":"%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun"}],"responses":{"200":{"description":"The
+        Logic App
+        Response.","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"description":"The
+        Logic App
+        Response.","content":{"application/json":{"schema":{"type":"object"}}}}},"deprecated":false,"requestBody":{"content":{"application/json":{"schema":{"type":"object","properties":{"Pclass":{"type":"integer"},"Sex":{"type":"string"},"Age":{"type":"integer"},"SibSp":{"type":"integer","description":"Siblings
+        and spouse count"},"Parch":{"type":"integer","description":"Parents and
+        child
+        count"},"Fare":{"type":"integer"},"Occupation":{"type":"string"},"FavoriteColor":{"type":"string"},"Hobby":{"type":"string"}}}}},"required":true}}}},"components":{"securitySchemes":{"sig":{"type":"apiKey","description":"The
+        SHA 256 hash of the entire request URI with an internal
+        key.","name":"sig","in":"query"}}}}'
+      auth:
+        type: connection
+        security_scheme:
+          connection_id: /subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/ai-foundry-RG/providers/Microsoft.CognitiveServices/accounts/xxxxxxx/projects/xxxxxxx/connections/LogicApps_Tool_Connection_utopiastage3ml_4715
+  # Use MCP tools to interact with external services.
+  #   - type: mcp
+  #     id: mcp_server
+  #     options:
+  #       server_url: "https://mcp.example.com/api"
+  #       allowed_tools:
+  #         - tool1
+  #         - tool2

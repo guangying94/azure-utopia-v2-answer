@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://aka.ms/ai-foundry-vsc/agent/1.0.0
+# version of the agent schema
+version: 1.0.0
+name: UtopiaStage2Agent
+
+# Give a description of your agent. This does not affect the agent's behavior, but it can help you remember what the agent is for.
+# Please use instructions to define the agent's behavior. 
+description: ""
+
+# unique identifier for the agent, should be set by the system when deploy complete
+# keep it empty when creating a new agent and do not change it when updating the agent
+id: asst_xxxxxxx
+
+# model id of the agent, can not be empty
+# Press SPACE to view a list of models currently connected to your project.
+model:
+  id: gpt-4.1-mini
+  options:
+    temperature: 1
+    top_p: 1
+# Give your agent clear directions on what to do and how to do it.
+# Include specific tasks, their order, and any special instructions like tone or engagement style.
+instructions: You are an AI assistant that answer question based on knowledge. You always
+  use the tool to find answer. keep the answer short and concise. do not
+  reinvent the content.
+
+# Add external tools to enhance your agent's abilities.
+tools:
+  # Add your own files to augment the agent with specialized knowledge.
+  # Files will be added to a vector store that the search index can reference for quick information retrieval.
+  # Encrypted or sensitivity-labeled files are not supported. 
+  - type: file_search
+    options:
+      vector_store_ids:
+        # List of vector store ids to be used by the agent
+        # Press SPACE to view a list of vector store name currently connected to your project.
+        - vs_nwwKJAHdI9EiXwcax8JmIRdM

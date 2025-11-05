@@ -1,0 +1,15 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AZURE_CLIENT_ID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "AZURE_TENANT_ID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "AZURE_CLIENT_SECRET": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "AZURE_OPENAI_ENDPOINT": "https://xxxxxxxx.cognitiveservices.azure.com/",
+    "AZURE_OPENAI_API_KEY": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "AZURE_AI_PROJECT_ENDPOINT": "https://xxxxxxxx.services.ai.azure.com/api/projects/xxxxxxxxx",
+    "STAGE_2_AZURE_AI_PERSISTENT_AGENT_ID": "asst_xxxxxxxx",
+    "STAGE_3_AZURE_AI_PERSISTENT_AGENT_ID": "asst_xxxxxxxxx"
+  }
+}
